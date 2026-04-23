@@ -1,17 +1,16 @@
-//
-//  oauth_sampleApp.swift
-//  oauth-sample
-//
-//  Created by Colin Loretz on 4/23/26.
-//
-
 import SwiftUI
 
 @main
 struct oauth_sampleApp: App {
+    @StateObject private var authVM = AuthViewModel()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(authVM)
+                .onOpenURL { url in
+                    authVM.handleCallback(url: url)
+                }
         }
     }
 }
