@@ -4,6 +4,10 @@ An iOS sample app demonstrating Discord OAuth 2.0 with PKCE. If the Discord app 
 opens the authorization flow natively inside Discord; otherwise it falls back to
 `ASWebAuthenticationSession` (in-app browser).
 
+| App                 | Oauth Modal           | Callback to App           |
+|---------------------|-----------------------|---------------------------|
+| ![game home](1.PNG) | ![oauth modal](2.PNG) | ![callback to app](3.PNG) |
+
 ## Prerequisites
 
 - Xcode 16+
@@ -92,10 +96,10 @@ to check whether the Discord iOS app is installed before choosing which flow to 
 
 ## Project structure
 
-| File | Purpose |
-|------|---------|
-| `DiscordOAuth.swift` | OAuth config, PKCE helpers, models, `ASWebAuthenticationSession` service |
-| `AuthViewModel.swift` | `ObservableObject` driving auth state; routes between native-app and browser flows |
-| `ContentView.swift` | Login, loading, profile, and error screens |
+| File                    | Purpose                                                                            |
+|-------------------------|------------------------------------------------------------------------------------|
+| `DiscordOAuth.swift`    | OAuth config, PKCE helpers, models, `ASWebAuthenticationSession` service           |
+| `AuthViewModel.swift`   | `ObservableObject` driving auth state; routes between native-app and browser flows |
+| `ContentView.swift`     | Login, loading, profile, and error screens                                         |
 | `oauth_sampleApp.swift` | App entry point; injects `AuthViewModel` and handles incoming URLs via `onOpenURL` |
-| `Info.plist` | Registers the custom URL scheme and `LSApplicationQueriesSchemes` |
+| `Info.plist`            | Registers the custom URL scheme and `LSApplicationQueriesSchemes`                  |
