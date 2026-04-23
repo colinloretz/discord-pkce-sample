@@ -48,9 +48,10 @@ Then open `oauth-sample/Info.plist` and replace the URL scheme placeholder with 
 
 For example, if your Client ID is `123456789`, it should read `discord-123456789`.
 
-> **Security warning:** The client secret is embedded here for sample purposes only.
-> In a production app the token exchange (`/api/oauth2/token`) must happen on a
-> backend server — your client secret should never ship inside an iOS binary.
+> [!CAUTION]
+> The client secret is embedded here for sample purposes only. In a production app the token
+> exchange (`/api/oauth2/token`) must happen on a backend server — your client secret should
+> never ship inside an iOS binary.
 
 ---
 
